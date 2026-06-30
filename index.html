@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Journal Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <header class="app-header">
+            <div class="sparkle-icon">✨</div>
+            <h1>TuangCerita.</h1>
+            <p>Tuliskan ceritamu hari ini.</p>
+        </header>
+
+        <div class="main-content">
+            <section class="glass-card form-section">
+                <h2>Cerita Baru</h2>
+                <form id="journal-form">
+                    <div class="input-group">
+                        <label for="date">Tanggal</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="title">Judul Momen</label>
+                        <input type="text" id="title" placeholder="Cth: Hari yang melelahkan tapi seru..." required>
+                    </div>
+                    
+                    <div class="input-group flex-grow-input">
+                        <label for="content">Cerita Hari Ini</label>
+                        <textarea id="content" placeholder="Bagaimana harimu? Tulis di sini..." required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Pilih Mood</label>
+                        <div class="mood-selector">
+                            <button type="button" class="mood-btn" data-mood="😊">😊</button>
+                            <button type="button" class="mood-btn" data-mood="😌">😌</button>
+                            <button type="button" class="mood-btn" data-mood="😍">😍</button>
+                            <button type="button" class="mood-btn" data-mood="😐">😐</button>
+                            <button type="button" class="mood-btn" data-mood="🙁">🙁</button>
+                            <button type="button" class="mood-btn" data-mood="😢">😢</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Simpan Catatan</button>
+                </form>
+            </section>
+
+            <section class="glass-card history-section">
+                <h2>History</h2>
+                
+                <div id="empty-state" class="empty-state">
+                    <div class="book-illustration">📝🪶</div>
+                    <h3>Belum Ada Cerita.</h3>
+                    <p>Yuk, tulis cerita pertamamu hari ini!</p>
+                </div>
+
+                <div id="entries-list" class="entries-list"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-cream: #fbf8f3;
+    --card-form-bg: #f4edd9;
+    --card-white: #ffffff;
+    --purple-main: #7c4dff;
+    --text-dark: #2d2d2d;
+    --text-gray: #6b6b6b;
+    --border-color: #e6e1da;
+    --selected-mood-bg: #adc9c5; 
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+}
+
+.app-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+/* --- HEADER --- */
+.app-header {
+    text-align: center;
+    margin-bottom: 25px;
+    flex-shrink: 0; 
+}
+
+.sparkle-icon { 
+    font-size: 1.6rem; 
+    margin-bottom: 2px; 
+}
+.app-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    font-weight: 700;
+}
+.app-header p { 
+    color: var(--text-gray);
+    font-size: 0.95rem; }
+
+/* --- MAIN CONTENT LAYOUT --- */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    flex-grow: 1;
+    min-height: 0; /* Penting bagi flexbox anak agar scroll internal berfungsi */
+}
+
+@media (min-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr 1.1fr;
+    }
+}
+
+/* --- CARD GENERAL --- */
+.glass-card {
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0; 
+}
+
+.form-section { 
+    background-color: var(--card-form-bg); 
+}
+.history-section { 
+    background-color: var(--card-white); 
+    border: 1px solid var(--border-color); 
+}
+.glass-card h2 { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.5rem; 
+    margin-bottom: 15px; 
+    flex-shrink: 0; }
+
+/* --- FORM LAYOUT INTERNAL --- */
+#journal-form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.input-group { 
+    margin-bottom: 12px; 
+    flex-shrink: 0; 
+}
+.input-group label { 
+    display: block; 
+    font-size: 0.85rem; 
+    font-weight: 600; 
+    margin-bottom: 4px; 
+}
+
+input[type="text"], input[type="date"], textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #ffffff;
+    outline: none;
+}
+
+.flex-grow-input {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.flex-grow-input textarea {
+    flex-grow: 1;
+    resize: none;
+}
+
+/* Mood Selector */
+.mood-selector {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    background: #ffffff;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.mood-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    font-size: 1.4rem;
+    padding: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex: 1;
+}
+
+.mood-btn.selected {
+    background-color: var(--selected-mood-bg);
+    border-color: #7b9c98;
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: var(--purple-main);
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 25px; 
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.entries-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-grow: 1;
+    overflow-y: auto; 
+    padding-right: 5px;
+}
+
+.entries-list::-webkit-scrollbar { 
+    width: 5px; 
+}
+.entries-list::-webkit-scrollbar-thumb { 
+    background: var(--border-color);
+    border-radius: 10px; 
+}
+
+.log-item {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+}
+
+.log-date { 
+    font-size: 0.8rem; 
+    font-weight: 600; 
+    color: var(--text-gray); 
+    min-width: 80px; 
+}
+.log-mood { 
+    font-size: 1.3rem; 
+}
+.log-text-content { 
+    display: flex;
+    flex-direction: column; 
+    gap: 2px; 
+}
+.log-title { 
+    font-size: 1rem; 
+    font-weight: 600; 
+}
+.log-body { 
+    font-size: 0.85rem; 
+    color: var(--text-gray); 
+}
+.btn-delete { 
+    background: none; 
+    border: none; 
+    color: #ef4444; 
+    font-size: 0.8rem; 
+    cursor: pointer; 
+    font-weight: 600; 
+}
+
+.empty-state { 
+    text-align: center; 
+    margin: auto 0; 
+}
+.book-illustration { 
+    font-size: 3rem; 
+    margin-bottom: 10px; 
+}
+.empty-state h3 { 
+    font-size: 1rem; 
+    margin-bottom: 2px; 
+}
+.empty-state p { 
+    color: var(--text-gray); 
+    font-size: 0.85rem; 
+}
